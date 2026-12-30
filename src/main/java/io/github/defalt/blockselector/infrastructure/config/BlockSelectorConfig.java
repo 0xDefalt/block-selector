@@ -1,6 +1,9 @@
-package io.github.defalt.blockselector.client.config;
+package io.github.defalt.blockselector.infrastructure.config;
 
-public class BlockSelectorConfig {
+import io.github.defalt.blockselector.domain.BlockSelectorColorMode;
+import io.github.defalt.blockselector.domain.OutlineSettings;
+
+final class BlockSelectorConfig {
 
     public int outlineAlpha = 255;
     public int outlineRed = 255;
@@ -15,15 +18,11 @@ public class BlockSelectorConfig {
     public String colorMode = BlockSelectorColorMode.STATIC.id();
     public float animationCyclesPerSecond = 0.10F;
 
-    public int toArgb() {
+    private int getOutlineArgb() {
         return ((outlineAlpha & 0xFF) << 24)
                 | ((outlineRed & 0xFF) << 16)
                 | ((outlineGreen & 0xFF) << 8)
                 | (outlineBlue & 0xFF);
-    }
-
-    public int getOutlineArgb() {
-        return toArgb();
     }
 
     public void setOutlineArgb(int argb) {
@@ -47,12 +46,19 @@ public class BlockSelectorConfig {
         secondaryBlue = argb & 0xFF;
     }
 
-    public BlockSelectorColorMode getColorMode() {
-        return BlockSelectorColorMode.fromId(colorMode);
+    OutlineSettings settings() {
+        return new OutlineSettings(getOutlineArgb(), getSecondaryArgb(), BlockSelectorColorMode.fromId(colorMode),
+                animationCyclesPerSecond, outlineThickness, outlineGlow);
     }
 
-    public void setColorMode(BlockSelectorColorMode mode) {
-        colorMode = mode.id();
+    static BlockSelectorConfig from(OutlineSettings settings) {
+        var config = new BlockSelectorConfig();
+        config.setOutlineArgb(settings.primary());
+        config.setSecondaryArgb(settings.secondary());
+        config.colorMode = settings.mode().id();
+        config.animationCyclesPerSecond = settings.speed();
+        config.outlineThickness = settings.thickness();
+        config.outlineGlow = settings.glow();
+        return config;
     }
-
 }

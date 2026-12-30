@@ -3,11 +3,10 @@
   "id": "block-selector",
   "version": "${version}",
   "name": "Defalt's Block Selector",
-  "description": "",
+  "description": "Java mod with primary purpose of customize the block selector.",
   "authors": [],
   "contact": {},
-  "license": "All-Rights-Reserved",
-  "icon": "assets/block-selector/icon.png",
+  "license": "MIT",
   "environment": "client",
   "entrypoints": {
     "client": [
@@ -21,12 +20,12 @@
     "block-selector.client.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=${loader_version}",
-    "fabric-api": "*",
-    "minecraft": "${minecraft_version}",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": ">=0.169.4",
+    "minecraft": "=26.4",
     "java": ">=25",
-    "cloth-config": "*",
-    "modmenu": "*"
+    "pane": ">=0.5.3",
+    "modmenu": ">=22.0.0-rc.1"
   },
   "custom": {
     "modmenu": {
