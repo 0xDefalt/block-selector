@@ -1,0 +1,20 @@
+{
+  "blockselector.title": "Defalt's Block Selector",
+  "blockselector.appearance": "Appearance",
+  "blockselector.animation": "Animation",
+  "blockselector.config.primary": "Primary (#AARRGGBB)",
+  "blockselector.config.secondary": "Secondary (#AARRGGBB)",
+  "blockselector.config.thickness": "Outline thickness",
+  "blockselector.config.glow": "Outline glow",
+  "blockselector.config.mode": "Color mode",
+  "blockselector.config.speed": "Cycles per second",
+  "blockselector.config.invalid_color": "Use eight hex digits per color (AARRGGBB).",
+  "blockselector.config.restore": "Restore defaults",
+  "blockselector.config.save": "Save",
+  "blockselector.config.save_failed": "Could not save settings.",
+  "blockselector.mode.static": "Static",
+  "blockselector.mode.rainbow": "Rainbow",
+  "blockselector.mode.gradient": "Gradient",
+  "blockselector.mode.pulse": "Pulse",
+  "blockselector.mode.breathing": "Breathing"
+}
