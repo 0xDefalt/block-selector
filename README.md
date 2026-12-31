@@ -8,12 +8,10 @@ Java mod with primary purpose of customize the block selector.
 
 ## Download
 
-Download Block Selector from [GitHub Releases](https://github.com/0xDefalt/block-selector/releases) or [Modrinth](https://modrinth.com/mod/defalts-block-selector/versions).
+Download from [GitHub Releases](https://github.com/0xDefalt/block-selector/releases) or [Modrinth](https://modrinth.com/mod/defalts-block-selector/versions).
 
 ### Requirements
 
-- Minecraft Java Edition and Java
-- Fabric Loader
 - Fabric API
 - Mod Menu
 - Pane
