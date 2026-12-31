@@ -63,3 +63,25 @@ jobs:
           name: ${{ github.ref_name }}
           generate_release_notes: true
           files: dist/*.jar
+  publish-modrinth:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download published JAR and release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --pattern '*.jar' --dir dist
+          gh release view "$GITHUB_REF_NAME" --json body --jq .body > release-notes.md
+
+      - name: Publish to Modrinth
+        env:
+          MODRINTH_PROJECT_ID: oo8RRqQu
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: node .github/scripts/publish-modrinth.mjs

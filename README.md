@@ -8,30 +8,51 @@ Java mod with primary purpose of customize the block selector.
 
 ## Download
 
-Download the client mod from [GitHub Releases](https://github.com/0xDefalt/block-selector/releases).
+Download Block Selector from [GitHub Releases](https://github.com/0xDefalt/block-selector/releases) or [Modrinth](https://modrinth.com/mod/defalts-block-selector/versions).
 
 ### Requirements
 
-- Minecraft Java Edition 26.4 and Java 25
-- Fabric Loader 0.20.1 or newer
-- Fabric API 0.169.4+26.4 or newer
-- Mod Menu 22.0.0-rc.1 or newer and Pane 0.5.3 or newer, both for Minecraft 26.4
+- Minecraft Java Edition and Java
+- Fabric Loader
+- Fabric API
+- Mod Menu
+- Pane
+
+Place the mod and its dependencies in your client's `mods` folder.
 
 ## Features
 
-- Customize the outline of the block under your crosshair.
-- Choose Static, Rainbow, Gradient, Pulse or Breathing.
-- Adjust outline thickness, glow, animation speed and both ARGB colors.
+- Client-side only
+- In-game config screen via Mod Menu + Pane
+- Primary and secondary outline colors in ARGB
+- Adjustable outline thickness and glow
+- Static, Rainbow, Gradient, Pulse and Breathing color modes
+- Adjustable animation speed
 
 ## Configuration
 
-Open **Mod Menu → Defalt's Block Selector → Configure**. Enter colors as `#AARRGGBB`, with alpha first. Save applies the draft. Cancel or Escape discards it. Restore defaults resets the draft for review.
+Open `Mod Menu -> Defalt's Block Selector -> Configure`.
 
-Your settings are stored in `config/defalt-block-selector.json`. Earlier outline configuration filenames are recognized on upgrade.
+### Available settings
+
+- `Primary (#AARRGGBB)`
+- `Secondary (#AARRGGBB)`
+- `Outline thickness`
+- `Outline glow`
+- `Color mode`
+- `Cycles per second`
+
+Enter colors with alpha first. Save applies your changes. Cancel or Escape discards them. Restore defaults resets the form.
+
+The config file is at `config/defalt-block-selector.json`. Earlier outline configuration filenames are recognized on upgrade.
 
 ## Build from source
 
-Use JDK 25 and run `./gradlew build` (Windows: `.\gradlew.bat build`). The installable JAR is in `build/libs/`.
+Use JDK 25 and run `./gradlew build` (`.\gradlew.bat build` on Windows).
+
+## Credits
+
+Developed by [Defalt](https://github.com/0xDefalt).
 
 ## License
 
